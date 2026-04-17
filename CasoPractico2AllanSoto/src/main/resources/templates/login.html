@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/template :: head}">
+    <title>Login</title>
+</head>
+<body class="bg-light">
+    
+    <div class="container d-flex justify-content-center align-items-center min-vh-100">
+        <div class="card p-4" style="width: 100%; max-width: 400px;">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold text-primary"><i class="fas fa-user-lock"></i> Inicio de Sesión</h2>
+            </div>
+            
+            <div th:if="${param.error}" class="alert alert-danger text-center">
+                Email o contraseña inválidos.
+            </div>
+            <div th:if="${param.logout}" class="alert alert-success text-center">
+                Has cerrado sesión correctamente.
+            </div>
+
+            <form method="POST" th:action="@{/login}">
+                <div class="mb-3">
+                    <label for="username" class="form-label text-muted">Correo Electrónico (Email)</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                        <input type="text" class="form-control" id="username" name="username" required placeholder="correo@ejemplo.com"/>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label for="password" class="form-label text-muted">Contraseña</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-key"></i></span>
+                        <input type="password" class="form-control" id="password" name="password" required placeholder="*****"/>
+                    </div>
+                </div>
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary btn-lg fw-bold">Ingresar</button>
+                    <a th:href="@{/}" class="btn btn-link text-decoration-none">Volver al inicio</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+</body>
+</html>

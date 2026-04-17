@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout/template :: head}">
+    <title>Lista de Eventos</title>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <nav th:replace="~{layout/template :: navbar}"></nav>
+    <div class="container my-5 flex-grow-1">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold text-primary"><i class="fas fa-list-alt"></i> Listado de eventos</h2>
+            <a sec:authorize="hasAnyRole('ROLE_ADMIN', 'ROLE_ORGANIZADOR')" th:href="@{/evento/nuevo}" class="btn btn-success rounded-pill shadow-sm"><i class="fas fa-plus"></i> Nuevo evento</a>
+        </div>
+
+        <div class="card">
+            <div class="card-body p-0">
+                <table class="table table-hover table-striped mb-0 text-center align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Fecha</th>
+                            <th>Capacidad</th>
+                            <th>Estado</th>
+                            <th sec:authorize="hasAnyRole('ROLE_ADMIN', 'ROLE_ORGANIZADOR')">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="evento : ${eventos}">
+                            <td class="fw-bold" th:text="${evento.id}"></td>
+                            <td th:text="${evento.nombre}"></td>
+                            <td th:text="${#calendars.format(evento.fecha, 'dd/MM/yyyy')}"></td>
+                            <td th:text="${evento.capacidad}"></td>
+                            <td>
+                                <span class="badge" th:classappend="${evento.activo} ? 'bg-success' : 'bg-danger'" th:text="${evento.activo ? 'Activo' : 'Inactivo'}"></span>
+                            </td>
+                            <td sec:authorize="hasAnyRole('ROLE_ADMIN', 'ROLE_ORGANIZADOR')">
+                                <a th:href="@{/evento/modificar/} + ${evento.id}" class="btn btn-warning btn-sm text-white rounded-circle me-1" title="Editar"><i class="fas fa-pencil-alt"></i></a>
+                                <a th:href="@{/evento/eliminar/} + ${evento.id}" class="btn btn-danger btn-sm rounded-circle" title="Eliminar" onclick="return confirm('¿Seguro que deseas eliminar este evento?');"><i class="fas fa-trash-alt"></i></a>
+                            </td>
+                        </tr>
+                        <tr th:if="${eventos == null or eventos.empty}">
+                            <td colspan="6" class="text-muted p-4"><i class="fas fa-folder-open fa-2x mb-2 d-block"></i> No hay eventos registrados</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <footer th:replace="~{layout/template :: footer}"></footer>
+</body>
+</html>
